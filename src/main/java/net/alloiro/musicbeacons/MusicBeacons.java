@@ -1,7 +1,7 @@
 package net.alloiro.musicbeacons;
 
-import net.alloiro.musicbeacons.item.Moditems;
-import net.minecraft.world.item.CreativeModeTab;
+import net.alloiro.musicbeacons.block.ModBlocks;
+import net.alloiro.musicbeacons.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -36,7 +36,8 @@ public class MusicBeacons {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
-        Moditems.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -52,7 +53,11 @@ public class MusicBeacons {
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-            event.accept(Moditems.BLANK_MUSIC_DISC);
+            event.accept(ModItems.BLANK_MUSIC_DISC);
+        }
+
+        if(event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(ModBlocks.MUSIC_BEACON);
         }
     }
 
