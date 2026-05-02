@@ -21,6 +21,7 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.musicbeacons.musicbeacon_discs"))
                     .displayItems((parameters, output) ->{
                         output.accept(ModItems.BLANK_MUSIC_DISC);
+                        output.accept(ModItems.KACHI);
                     }).build());
 
     public static final Supplier<CreativeModeTab> MUSICBEACONS_BLOCKS_TAB = CREATIVE_MODE_TAB.register("musicbeacons_blocks_tab",
