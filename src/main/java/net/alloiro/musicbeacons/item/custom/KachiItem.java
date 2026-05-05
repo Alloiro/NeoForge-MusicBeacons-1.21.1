@@ -21,15 +21,10 @@ public class KachiItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide) {
             level.playSound(null, player.blockPosition(), SoundEvents.MUSIC_DISC_13.value(), SoundSource.RECORDS, 1.0F, 1.0F);
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0, false, false));
             player.getCooldowns().addCooldown(this, 3600);
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (isSelected && !level.isClientSide && entity instanceof Player player) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 40, 0, false, false));
-        }
-    }
 }
