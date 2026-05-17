@@ -5,6 +5,8 @@ import net.alloiro.musicbeacons.block.custom.entity.ModBlockEntity;
 import net.alloiro.musicbeacons.client.ClientModEvents;
 import net.alloiro.musicbeacons.item.ModCreativeModeTabs;
 import net.alloiro.musicbeacons.item.ModItems;
+import net.alloiro.musicbeacons.screen.ModMenuTypes;
+import net.alloiro.musicbeacons.screen.custom.MusicBeaconScreen;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -50,12 +52,18 @@ public class MusicBeacons {
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
+        // Register BlockEntity
         ModBlockEntity.register(modEventBus);
+
+        // ModMenu
+        ModMenuTypes.register(modEventBus);
+        modEventBus.addListener(ClientModEvents::onClientSetup);
 
         // Register client-side events (such as color registration).
         modEventBus.addListener(ClientModEvents::onRegisterBlockColors);
 
     }
+
 
     private void commonSetup(FMLCommonSetupEvent event) {
 

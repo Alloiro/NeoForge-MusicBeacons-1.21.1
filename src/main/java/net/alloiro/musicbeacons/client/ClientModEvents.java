@@ -1,14 +1,21 @@
 package net.alloiro.musicbeacons.client;
 
 import net.alloiro.musicbeacons.block.ModBlocks;
+import net.alloiro.musicbeacons.screen.ModMenuTypes;
+import net.alloiro.musicbeacons.screen.custom.MusicBeaconScreen;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public class ClientModEvents {
 
+    @SubscribeEvent
+    public static void onClientSetup(RegisterMenuScreensEvent event){
+        event.register(ModMenuTypes.MUSICBEACON_MENU.get(), MusicBeaconScreen::new);
+    }
+
     private static int discColors() {
-
         return 0xFF0000;
-
     }
 
     public static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
