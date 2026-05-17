@@ -1,6 +1,8 @@
 package net.alloiro.musicbeacons;
 
 import net.alloiro.musicbeacons.block.ModBlocks;
+import net.alloiro.musicbeacons.block.custom.entity.ModBlockEntity;
+import net.alloiro.musicbeacons.client.ClientModEvents;
 import net.alloiro.musicbeacons.item.ModCreativeModeTabs;
 import net.alloiro.musicbeacons.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -47,6 +49,12 @@ public class MusicBeacons {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        ModBlockEntity.register(modEventBus);
+
+        // Register client-side events (such as color registration).
+        modEventBus.addListener(ClientModEvents::onRegisterBlockColors);
+
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -55,13 +63,7 @@ public class MusicBeacons {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-            event.accept(ModItems.BLANK_MUSIC_DISC);
-        }
 
-        if(event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(ModBlocks.MUSIC_BEACON);
-        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

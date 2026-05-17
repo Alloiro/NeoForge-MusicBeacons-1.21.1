@@ -1,0 +1,76 @@
+package net.alloiro.musicbeacons.block.custom;
+
+import com.mojang.serialization.MapCodec;
+import net.alloiro.musicbeacons.block.custom.entity.MusicBeaconEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+
+public class MusicBeaconBlock extends BaseEntityBlock {
+    public static final MapCodec<MusicBeaconBlock> CODEC = simpleCodec(MusicBeaconBlock::new);
+
+
+    public MusicBeaconBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
+    //BLOCK ENTITY
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new MusicBeaconEntity(pos, state);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (state.getBlock() != newState.getBlock()){
+            if (level.getBlockEntity(pos) instanceof MusicBeaconEntity musicBeaconsBlockEntity){
+                musicBeaconsBlockEntity.drops();
+                level.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (level.getBlockEntity(pos) instanceof MusicBeaconEntity musicBeaconEntity){
+            if (musicBeaconEntity.inventory.getStackInSlot(0).isEmpty() && !stack.isEmpty()){
+                musicBeaconEntity.inventory.insertItem(0, stack.copy(), false);
+                stack.shrink(1);
+                level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
+            }else if(stack.isEmpty()){
+                ItemStack stackOnMusicBeacon = musicBeaconEntity.inventory.extractItem(0, 1, false);
+                player.setItemInHand(InteractionHand.MAIN_HAND, stackOnMusicBeacon);
+                musicBeaconEntity.clearContents();
+                level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
+            }
+        }
+
+        return ItemInteractionResult.SUCCESS;
+    }
+
+}

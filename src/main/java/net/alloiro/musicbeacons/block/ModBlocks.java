@@ -1,6 +1,7 @@
 package net.alloiro.musicbeacons.block;
 
 import net.alloiro.musicbeacons.MusicBeacons;
+import net.alloiro.musicbeacons.block.custom.MusicBeaconBlock;
 import net.alloiro.musicbeacons.item.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -18,8 +19,9 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(MusicBeacons.MOD_ID);
 
+    //Used Setting Minecraft:Beacon
     public static final DeferredBlock<Block> MUSIC_BEACON = registerBlock("musicbeacon",
-            () -> new Block(
+            () -> new MusicBeaconBlock(
                     BlockBehaviour.Properties.of()
                     .mapColor(MapColor.DIAMOND)
                     .instrument(NoteBlockInstrument.HAT)
@@ -36,11 +38,11 @@ public class ModBlocks {
         return toReturn;
     }
 
-    private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block){
+    private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {
         ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
 
-    public  static void register (IEventBus eventBus){
+    public  static void register (IEventBus eventBus) {
         BLOCKS.register(eventBus);
     }
 }
