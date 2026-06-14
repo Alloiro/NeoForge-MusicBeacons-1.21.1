@@ -3,6 +3,7 @@ package net.alloiro.musicbeacons.block.custom.entity;
 import net.alloiro.musicbeacons.screen.custom.MusicBeaconMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -13,6 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -29,9 +31,14 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
-            if (!level.isClientSide ()){
-                level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
+            if (level != null && !level.isClientSide) {
+                level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return stack.has(DataComponents.JUKEBOX_PLAYABLE);
         }
     };
 
@@ -43,9 +50,9 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
         inventory.setStackInSlot(0, ItemStack.EMPTY);
     }
 
-    public void drops(){
+    public void drops() {
         SimpleContainer inv = new SimpleContainer(inventory.getSlots());
-        for (int i = 0; i < inventory.getSlots(); i++){
+        for (int i = 0; i < inventory.getSlots(); i++) {
             inv.setItem(i, inventory.getStackInSlot(i));
         }
 
@@ -71,8 +78,8 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
     @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
-        return new MusicBeaconMenu(containerId, playerInventory, this);
+    public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
+        return new MusicBeaconMenu(id, inv, this);
     }
 
 
@@ -83,17 +90,21 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = super.getUpdateTag(registries);
-        tag.put("Inventory", this.inventory.serializeNBT(registries));
+        CompoundTag tag = new CompoundTag();
+        tag.put("inventory", inventory.serializeNBT(registries));
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        super.handleUpdateTag(tag, registries);
-        if (tag.contains("Inventory")) {
-            this.inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
-        }
+        inventory.deserializeNBT(
+                registries,
+                tag.getCompound("inventory")
+        );
+    }
+
+    public boolean isItemValid(int slot, ItemStack stack) {
+        return stack.has(DataComponents.JUKEBOX_PLAYABLE);
     }
 
 }
