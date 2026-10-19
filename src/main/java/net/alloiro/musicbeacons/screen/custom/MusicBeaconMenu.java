@@ -5,8 +5,6 @@ import net.alloiro.musicbeacons.block.custom.entity.MusicBeaconEntity;
 import net.alloiro.musicbeacons.screen.ModMenuTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -96,7 +94,7 @@ public class MusicBeaconMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return stillValid(ContainerLevelAccess.create(level, blockEntity.getBlockPos()),
-                player, ModBlocks.MUSIC_BEACON.get());
+                player, ModBlocks.MUSICBEACON.get());
     }
 
     // Register Inventory GUI

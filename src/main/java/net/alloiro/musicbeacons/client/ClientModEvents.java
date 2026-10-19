@@ -30,7 +30,7 @@ public class ClientModEvents {
             }
             // 0番以外、または色を付けない場合は -1（白）を返す
             return -1;
-        }, ModBlocks.MUSIC_BEACON.get());
+        }, ModBlocks.MUSICBEACON.get());
     }
 
 }
