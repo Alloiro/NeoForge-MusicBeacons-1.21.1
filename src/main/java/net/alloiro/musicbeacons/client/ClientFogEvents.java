@@ -1,0 +1,40 @@
+package net.alloiro.musicbeacons.client;
+
+import net.alloiro.musicbeacons.effect.ModEffects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+
+@EventBusSubscriber(modid = "musicbeacons", value = Dist.CLIENT)
+public class ClientFogEvents {
+
+    @SubscribeEvent
+    public static void onRenderFog(ViewportEvent.RenderFog event) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null) {
+            MobEffectInstance effect = player.getEffect(ModEffects.FOG);
+            if (effect != null) {
+                int amplifier = effect.getAmplifier();
+                float farDistance = Math.max(4.0f, 16.0f - (amplifier * 4.0f));
+
+                event.setNearPlaneDistance(1.0f);
+                event.setFarPlaneDistance(farDistance);
+                event.setCanceled(true); // バニラの霧設定を上書き
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null && player.hasEffect(ModEffects.FOG)) {
+            event.setRed(0.85f);
+            event.setGreen(0.85f);
+            event.setBlue(0.90f);
+        }
+    }
+}

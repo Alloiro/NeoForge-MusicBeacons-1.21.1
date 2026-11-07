@@ -17,7 +17,16 @@ public class MusicDiscBuffs {
     static {
 
         DISCS.put(Items.MUSIC_DISC_13, new MusicDiscData(List.of(
-
+                new MusicDiscEffect(
+                        MusicEffectType.EFFECT,
+                        1.00F,
+                        "musicbeacons:fog",
+                        0,
+                        35,
+                        false,
+                        false,
+                        false
+                )
         )));
 
         DISCS.put(Items.MUSIC_DISC_CAT, new MusicDiscData(List.of(

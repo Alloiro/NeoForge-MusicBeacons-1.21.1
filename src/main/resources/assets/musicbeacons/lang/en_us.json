@@ -5,5 +5,7 @@
   "block.musicbeacons.musicbeacon": "Music Beacon",
 
   "creativetab.musicbeacons.musicbeacon_discs": "Music Beacon Discs",
-  "creativetab.musicbeacons.musicbeacon_blocks": "Music Beacon Items"
+  "creativetab.musicbeacons.musicbeacon_blocks": "Music Beacon Items",
+
+  "effect.musicbeacons.fog":"Friday"
 }

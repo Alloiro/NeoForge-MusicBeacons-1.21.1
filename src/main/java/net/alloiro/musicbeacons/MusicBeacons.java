@@ -3,6 +3,7 @@ package net.alloiro.musicbeacons;
 import net.alloiro.musicbeacons.block.ModBlocks;
 import net.alloiro.musicbeacons.block.custom.entity.ModBlockEntity;
 import net.alloiro.musicbeacons.client.ClientModEvents;
+import net.alloiro.musicbeacons.effect.ModEffects;
 import net.alloiro.musicbeacons.item.ModCreativeModeTabs;
 import net.alloiro.musicbeacons.item.ModItems;
 import net.alloiro.musicbeacons.screen.ModMenuTypes;
@@ -45,6 +46,7 @@ public class MusicBeacons {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModEffects.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

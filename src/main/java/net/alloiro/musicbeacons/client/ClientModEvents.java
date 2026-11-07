@@ -1,11 +1,18 @@
 package net.alloiro.musicbeacons.client;
 
 import net.alloiro.musicbeacons.block.ModBlocks;
+import net.alloiro.musicbeacons.effect.ModEffects;
 import net.alloiro.musicbeacons.screen.ModMenuTypes;
 import net.alloiro.musicbeacons.screen.custom.MusicBeaconScreen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 
 public class ClientModEvents {
 
@@ -34,3 +41,4 @@ public class ClientModEvents {
     }
 
 }
+
