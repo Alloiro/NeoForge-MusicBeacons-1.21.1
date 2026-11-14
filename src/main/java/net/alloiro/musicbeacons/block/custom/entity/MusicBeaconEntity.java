@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -44,9 +45,11 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
     private ItemStack playingDisc = ItemStack.EMPTY;
 
+    private static final int COOLDOWN_TICKS = 600;
+
     private ResourceLocation playingSoundId;
 
-    public final ItemStackHandler inventory = new ItemStackHandler(1) {
+    public final ItemStackHandler inventory = new ItemStackHandler(1    ) {
         @Override
         protected int getStackLimit(int slot, ItemStack stack) {
             return 1;
@@ -215,7 +218,7 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
         List<Player> players = level.getEntitiesOfClass(Player.class, chunkBounds);
 
-        for (MusicDiscEffect effect : data.effects()) {
+        for (MusicDiscEffect effect : MusicEffectBundles.expandAll(data.effects())) {
 
 //            System.out.println(effect.type());
 //            System.out.println(effect.value());
@@ -241,9 +244,9 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
                                     mobEffect,
                                     effect.duration(),
                                     effect.amplifier(),
-                                    false,
-                                    false,
-                                    true
+                                    effect.ambient(),
+                                    effect.visible(),
+                                    effect.showIcon()
                             )
                     );
                 }
@@ -329,6 +332,7 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
         stopMusic();
 
+
         playingDisc = ItemStack.EMPTY;
 
         ServerLevel serverLevel = (ServerLevel) level;
@@ -338,6 +342,8 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
         if (data == null) {
             return;
         }
+
+        applyAfterEffects(serverLevel, data, disc);
 
         for (MusicDiscEffect effect : data.effects()) {
 
@@ -357,6 +363,29 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
                 }
 
                 entity.discard();
+            }
+        }
+    }
+
+    private void applyAfterEffects(ServerLevel level, MusicDiscData data, ItemStack disc) {
+        ChunkPos chunkPos = new ChunkPos(worldPosition);
+
+        AABB bounds = new AABB(
+                chunkPos.getMinBlockX(),
+                level.getMinBuildHeight(),
+                chunkPos.getMinBlockZ(),
+                chunkPos.getMaxBlockX() + 1,
+                level.getMaxBuildHeight(),
+                chunkPos.getMaxBlockZ() + 1
+        );
+
+        List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, bounds);
+        MusicDiscEffectApplier.applyAfterEffects(players, data, level.random);
+
+        // エンダーパール式クールタイムを付与
+        if (!disc.isEmpty()) {
+            for (ServerPlayer player : players) {
+                player.getCooldowns().addCooldown(disc.getItem(), COOLDOWN_TICKS);
             }
         }
     }

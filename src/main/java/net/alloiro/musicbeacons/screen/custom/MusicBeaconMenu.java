@@ -36,11 +36,11 @@ public class MusicBeaconMenu extends AbstractContainerMenu {
             this.itemHandler = null;
         }
 
-        this.addSlot(new SlotItemHandler(this.blockEntity.inventory, 0, 80,35){
+        this.addSlot(new SlotItemHandler(this.blockEntity.inventory, 0, 80, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.has(DataComponents.JUKEBOX_PLAYABLE);
-
+                return stack.has(DataComponents.JUKEBOX_PLAYABLE)
+                        && !inv.player.getCooldowns().isOnCooldown(stack.getItem());
             }
         });
 

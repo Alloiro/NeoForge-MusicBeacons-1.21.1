@@ -1,7 +1,5 @@
 package net.alloiro.musicbeacons.block.custom.entity;
 
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -20,12 +18,12 @@ public class MusicDiscBuffs {
                 new MusicDiscEffect(
                         MusicEffectType.EFFECT,
                         1.00F,
-                        "musicbeacons:fog",
+                        "musicbeacons:disc13_fog",
                         0,
                         35,
                         false,
                         false,
-                        false
+                        true
                 )
         )));
 
@@ -88,10 +86,21 @@ public class MusicDiscBuffs {
         )));
 
         DISCS.put(Items.MUSIC_DISC_FAR, new MusicDiscData(List.of(
+                new MusicDiscEffect(
+                        MusicEffectType.RECIPE_LOCK,
+                        1.00F,
+                        "*",
+                        0,
+                        0,
+                        false,
+                        false,
+                        false
+                )
 
         )));
 
         DISCS.put(Items.MUSIC_DISC_MALL, new MusicDiscData(List.of(
+
 
         )));
 
@@ -138,9 +147,12 @@ public class MusicDiscBuffs {
                 )
         )));
 
-        DISCS.put(Items.MUSIC_DISC_OTHERSIDE, new MusicDiscData(List.of(
-
-        )));
+        DISCS.put(Items.MUSIC_DISC_OTHERSIDE, new MusicDiscData(
+                List.of(new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
+                        MusicEffectBundles.OTHERSIDE_BUFF, 0, 35, false, false, false)),
+                List.of(new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
+                        MusicEffectBundles.OTHERSIDE_DEBUFF, 0, 400, false, false, false))
+        ));
 
         DISCS.put(Items.MUSIC_DISC_RELIC, new MusicDiscData(List.of(
 

@@ -16,7 +16,7 @@ public class ClientFogEvents {
     public static void onRenderFog(ViewportEvent.RenderFog event) {
         Player player = Minecraft.getInstance().player;
         if (player != null) {
-            MobEffectInstance effect = player.getEffect(ModEffects.FOG);
+            MobEffectInstance effect = player.getEffect(ModEffects.Disc13_FOG);
             if (effect != null) {
                 int amplifier = effect.getAmplifier();
                 float farDistance = Math.max(4.0f, 16.0f - (amplifier * 4.0f));
@@ -31,10 +31,13 @@ public class ClientFogEvents {
     @SubscribeEvent
     public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
         Player player = Minecraft.getInstance().player;
-        if (player != null && player.hasEffect(ModEffects.FOG)) {
+        if (player != null && player.hasEffect(ModEffects.Disc13_FOG)) {
             event.setRed(0.85f);
             event.setGreen(0.85f);
             event.setBlue(0.90f);
         }
     }
+
 }
+
+

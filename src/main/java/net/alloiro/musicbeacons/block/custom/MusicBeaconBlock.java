@@ -56,7 +56,7 @@ public class MusicBeaconBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (state.getBlock() != newState.getBlock()) {
             if (level.getBlockEntity(pos) instanceof MusicBeaconEntity musicBeaconsBlockEntity) {
-                musicBeaconsBlockEntity.stopMusic();
+                musicBeaconsBlockEntity.onDiscRemoved(musicBeaconsBlockEntity.inventory.getStackInSlot(0));
                 musicBeaconsBlockEntity.drops();
                 level.updateNeighbourForOutputSignal(pos, this);
             }
