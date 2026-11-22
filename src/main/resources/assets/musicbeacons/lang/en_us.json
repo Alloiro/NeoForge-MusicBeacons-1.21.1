@@ -7,5 +7,9 @@
   "creativetab.musicbeacons.musicbeacon_discs": "Music Beacon Discs",
   "creativetab.musicbeacons.musicbeacon_blocks": "Music Beacon Items",
 
-  "effect.musicbeacons.disc13_fog":"Friday"
+  "effect.musicbeacons.disc13_fog":"Friday",
+
+  "effect.musicbeacons.otherside_buff": "Lost Power of the Otherside",
+  "effect.musicbeacons.otherside_debuff": "Power Overheat"
+
 }

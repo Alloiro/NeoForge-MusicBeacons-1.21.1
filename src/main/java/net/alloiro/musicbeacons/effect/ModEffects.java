@@ -20,6 +20,15 @@ public class ModEffects {
     public static final Holder<MobEffect> LOW_HEALTH = MOB_EFFECTS.register("low_health",
             () -> new LowHealthEffect(MobEffectCategory.HARMFUL, 0x550000));
 
+    public static final Holder<MobEffect> OTHERSIDE_BUFF = MOB_EFFECTS.register("otherside_buff",
+            () -> new OthersideBuffEffect(MobEffectCategory.BENEFICIAL, 0x2E8B57));
+
+    public static final Holder<MobEffect> OTHERSIDE_DEBUFF = MOB_EFFECTS.register("otherside_debuff",
+            () -> new OthersideDebuffEffect(MobEffectCategory.HARMFUL, 0x4B0082));
+
+    public static final Holder<MobEffect> OTHERSIDE_DAZE = MOB_EFFECTS.register("otherside_daze",
+            () -> new OthersideDebuffEffect(MobEffectCategory.HARMFUL, 0x4B0082));
+
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);
     }
@@ -29,5 +38,6 @@ public class ModEffects {
             super(category, color);
         }
     }
+
 }
 

@@ -4,6 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -148,10 +149,15 @@ public class MusicDiscBuffs {
         )));
 
         DISCS.put(Items.MUSIC_DISC_OTHERSIDE, new MusicDiscData(
-                List.of(new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
-                        MusicEffectBundles.OTHERSIDE_BUFF, 0, 35, false, false, false)),
-                List.of(new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
-                        MusicEffectBundles.OTHERSIDE_DEBUFF, 0, 400, false, false, false))
+                List.of(
+                        new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
+                                "musicbeacons:otherside_buff", 0, 35, true, false, true)),
+                List.of(
+                        new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
+                                "musicbeacons:otherside_daze", 0, 100, false, false, false),
+                        new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
+                                "musicbeacons:otherside_debuff", 0, 19200, false, false, true)),
+                0,195
         ));
 
         DISCS.put(Items.MUSIC_DISC_RELIC, new MusicDiscData(List.of(
@@ -174,5 +180,9 @@ public class MusicDiscBuffs {
 
     public static MusicDiscData getData(ItemStack stack) {
         return DISCS.get(stack.getItem());
+    }
+
+    public static Map<Item, MusicDiscData> all() {
+        return Collections.unmodifiableMap(DISCS);
     }
 }

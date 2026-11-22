@@ -1,27 +1,86 @@
 package net.alloiro.musicbeacons.block.custom.entity;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.CatVariant;
 
 import java.util.List;
 
 public final class MusicDiscEffectApplier {
     private MusicDiscEffectApplier() {}
 
-    /**
-     * "minecraft:strength" / "musicbeacons:low_health" 形式の文字列から効果を引く。
-     * ※ 既存コードに文字列→効果の変換処理があるなら、この resolve をそちらに置き換えてください
-     *   (参考コードの "musicbeacons.disc13_fog" 形式は、この形式と違う可能性があります)
-     */
     public static Holder<MobEffect> resolve(String value) {
         ResourceLocation id = ResourceLocation.tryParse(value);
         if (id == null) return null;
         return BuiltInRegistries.MOB_EFFECT.getHolder(id).orElse(null);
+    }
+
+    public static void applyEffects(ServerLevel level, BlockPos pos, List<ServerPlayer> players, MusicDiscData data, List<Entity> chunkEntities, RandomSource random) {
+        if (data == null) return;
+
+        for (MusicDiscEffect effect : data.effects()) {
+            if (random.nextFloat() > effect.chance()) continue;
+
+            if (effect.type() == MusicEffectType.EFFECT) {
+                Holder<MobEffect> h = resolve(effect.value());
+                if (h == null) continue;
+
+                for (ServerPlayer player : players) {
+                    if (player.isSpectator()) continue;
+                    player.addEffect(new MobEffectInstance(
+                            h, effect.duration(), effect.amplifier(),
+                            effect.ambient(), effect.visible(), effect.showIcon()
+                    ));
+                }
+            } else if (effect.type() == MusicEffectType.SPAWN_ENTITY) {
+                EntityType<?> targetType = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(effect.value()));
+                if (targetType == null) continue;
+
+                long count = chunkEntities.stream().filter(e -> e.getType() == targetType).count();
+                if (count >= effect.amplifier()) continue;
+
+                Entity entity = targetType.create(level);
+                if (entity == null) continue;
+
+                entity.moveTo(
+                        pos.getX() + 0.5D,
+                        pos.getY() + 1.0D,
+                        pos.getZ() + 0.5D,
+                        random.nextFloat() * 360.0F,
+                        0.0F
+                );
+
+                if (entity instanceof Cat cat) {
+                    CatVariant variant = BuiltInRegistries.CAT_VARIANT.stream()
+                            .skip(random.nextInt(BuiltInRegistries.CAT_VARIANT.size()))
+                            .findFirst().orElse(null);
+                    if (variant != null) {
+                        cat.setVariant(BuiltInRegistries.CAT_VARIANT.wrapAsHolder(variant));
+                    }
+                }
+
+                level.addFreshEntity(entity);
+            } else if (effect.type() == MusicEffectType.REMOVE_ENTITY) {
+                EntityType<?> targetType = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(effect.value()));
+                if (targetType == null) continue;
+
+                for (Entity entity : chunkEntities) {
+                    if (entity.getType() == targetType) {
+                        entity.discard();
+                    }
+                }
+            }
+        }
     }
 
     /** 終了時の処理: 同じ効果のバフを消してから、デバフを付ける */
@@ -31,15 +90,11 @@ public final class MusicDiscEffectApplier {
         for (ServerPlayer player : players) {
             if (player.isSpectator()) continue;
 
-            // 1) 残っているバフを消す(デバフと競合してアイコンが入れ替わるのを防ぐ)
-            for (MusicDiscEffect buff : MusicEffectBundles.expandAll(data.effects())) {
-                if (buff.type() != MusicEffectType.EFFECT) continue;
-                Holder<MobEffect> h = resolve(buff.value());
-                if (h != null) player.removeEffect(h);
-            }
+            // 残っているバフを消す
+            clearBuffs(List.of(player), data);
 
-            // 2) デバフを付ける
-            for (MusicDiscEffect e : MusicEffectBundles.expandAll(data.afterEffects())) {
+            // デバフを付ける
+            for (MusicDiscEffect e : data.afterEffects()) {
                 if (e.type() != MusicEffectType.EFFECT) continue;
                 if (random.nextFloat() > e.chance()) continue;
 
@@ -48,6 +103,20 @@ public final class MusicDiscEffectApplier {
 
                 player.addEffect(new MobEffectInstance(
                         h, e.duration(), e.amplifier(), e.ambient(), e.visible(), e.showIcon()));
+            }
+        }
+    }
+
+    public static void clearBuffs(List<ServerPlayer> players, MusicDiscData data) {
+        for (ServerPlayer player : players) {
+            for (MusicDiscEffect buff : data.effects()) {
+                if (buff.type() != MusicEffectType.EFFECT) continue;
+                Holder<MobEffect> h = resolve(buff.value());
+                if (h != null) player.removeEffect(h);
+            }
+            // 体力増強などが切れたあと、体力が最大値を超えたままにならないように
+            if (player.getHealth() > player.getMaxHealth()) {
+                player.setHealth(player.getMaxHealth());
             }
         }
     }
