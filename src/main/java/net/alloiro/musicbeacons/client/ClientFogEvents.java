@@ -20,10 +20,13 @@ public class ClientFogEvents {
             if (effect != null) {
                 int amplifier = effect.getAmplifier();
                 float farDistance = Math.max(4.0f, 16.0f - (amplifier * 4.0f));
-
                 event.setNearPlaneDistance(1.0f);
                 event.setFarPlaneDistance(farDistance);
-                event.setCanceled(true); // バニラの霧設定を上書き
+                event.setCanceled(true);
+            } else if (player.hasEffect(ModEffects.OTHERSIDE_DAZE)) {
+                event.setNearPlaneDistance(0.0f);
+                event.setFarPlaneDistance(0.0f);
+                event.setCanceled(true);
             }
         }
     }
@@ -35,6 +38,10 @@ public class ClientFogEvents {
             event.setRed(0.85f);
             event.setGreen(0.85f);
             event.setBlue(0.90f);
+        }else if (player != null && player.hasEffect(ModEffects.OTHERSIDE_DAZE)) {
+            event.setRed(0.03f);
+            event.setGreen(0.03f);
+            event.setBlue(0.06f);
         }
     }
 

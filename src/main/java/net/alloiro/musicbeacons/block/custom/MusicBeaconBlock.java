@@ -70,6 +70,10 @@ public class MusicBeaconBlock extends BaseEntityBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
+        if (player.getCooldowns().isOnCooldown(stack.getItem())) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
         if (player.isCrouching()) {
             if (!level.isClientSide()) {
                 ((ServerPlayer) player).openMenu(
@@ -79,6 +83,7 @@ public class MusicBeaconBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.SUCCESS;
         }
+
         if (!level.isClientSide()) {
             if (musicBeaconEntity.inventory.getStackInSlot(0).isEmpty()
                     && stack.has(DataComponents.JUKEBOX_PLAYABLE)) {
@@ -103,10 +108,6 @@ public class MusicBeaconBlock extends BaseEntityBlock {
         }
         return ItemInteractionResult.SUCCESS;
     }
-
-    // MusicBeaconBlock.java 内に追記
-
-// MusicBeaconBlock.java 内に追記
 
     @Nullable
     @Override
