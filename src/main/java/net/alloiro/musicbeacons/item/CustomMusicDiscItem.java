@@ -33,26 +33,6 @@ public class CustomMusicDiscItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-
-        if (stack.has(ModDataComponentTypes.DISC_DURABILITY.get())) {
-            int damage = currentDamage(stack);
-            int max = maxDurability(stack);
-            int remaining = Math.max(0, max - damage);
-
-            tooltipComponents.add(Component.literal("耐久: " + remaining + " / " + max)
-                    .withStyle(ChatFormatting.GRAY));
-
-            if (tooltipFlag.isAdvanced()) {
-                tooltipComponents.add(Component.literal("Damage: " + damage + " / " + max)
-                        .withStyle(ChatFormatting.DARK_GRAY));
-            }
-        }
-    }
-
-    @Override
     public boolean isBarVisible(ItemStack stack) {
         return stack.has(ModDataComponentTypes.DISC_DURABILITY.get()) && currentDamage(stack) > 0;
     }

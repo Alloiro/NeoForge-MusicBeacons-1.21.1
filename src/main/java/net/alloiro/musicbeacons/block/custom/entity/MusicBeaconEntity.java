@@ -236,10 +236,6 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
             int newDamage = stack.getDamageValue() + 1;
 
             if (newDamage >= stack.getMaxDamage()) {
-                // 耐久切れの場合：終了時効果（afterEffects）を適用してディスクを消滅
-                MusicDiscEffectApplier.applyAfterEffects(players, data, serverLevel.random);
-                blockEntity.stopMusic();
-                blockEntity.playingDisc = ItemStack.EMPTY;
                 blockEntity.inventory.setStackInSlot(0, ItemStack.EMPTY);
             } else {
                 stack.setDamageValue(newDamage);
@@ -259,6 +255,7 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
         ServerLevel serverLevel = (ServerLevel) level;
         MusicDiscData data = MusicDiscBuffs.getData(disc);
+
         if (data == null) {
             return;
         }
@@ -271,7 +268,7 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
         List<ServerPlayer> players = serverLevel.getEntitiesOfClass(ServerPlayer.class, chunkBounds);
 
         // 手動で抜かれたときも終了時効果を発動
-        MusicDiscEffectApplier.applyAfterEffects(players, data, serverLevel.random);
+        applyAfterEffects(serverLevel, data, disc);
     }
 
     private void applyAfterEffects(ServerLevel level, MusicDiscData data, ItemStack disc) {
@@ -289,6 +286,12 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
         List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, bounds);
         MusicDiscEffectApplier.applyAfterEffects(players, data, level.random);
 
+        // クールタイムを付ける
+        if (data.cooldownTicks() > 0 && !disc.isEmpty()) {
+            for (ServerPlayer player : players) {
+                player.getCooldowns().addCooldown(disc.getItem(), data.cooldownTicks());
+            }
+        }
     }
 
     private void stopMusic(Level level, BlockPos pos) {

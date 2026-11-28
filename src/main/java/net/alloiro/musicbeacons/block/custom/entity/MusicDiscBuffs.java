@@ -157,7 +157,7 @@ public class MusicDiscBuffs {
                                 "musicbeacons:otherside_daze", 0, 100, false, false, false),
                         new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
                                 "musicbeacons:otherside_debuff", 0, 19200, false, false, true)),
-                0,195
+                19200,195
         ));
 
         DISCS.put(Items.MUSIC_DISC_RELIC, new MusicDiscData(List.of(

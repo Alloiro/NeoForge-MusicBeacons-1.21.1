@@ -30,7 +30,7 @@ public class OthersideBuffEffect extends MobEffect {
         *　衝撃吸収
         *　防御力
         *  防具強度
-         *  跳躍
+        *  跳躍
         *  イルカの好意
          **/
 
@@ -41,7 +41,7 @@ public class OthersideBuffEffect extends MobEffect {
         mod(Attributes.ATTACK_SPEED,       "otherside_attack_spd", 0.4,   Operation.ADD_MULTIPLIED_TOTAL);
         mod(Attributes.MAX_HEALTH,         "otherside_health",     480.0, Operation.ADD_VALUE);
         mod(Attributes.MAX_ABSORPTION,     "otherside_absorb",     260.0, Operation.ADD_VALUE);
-        mod(Attributes.ARMOR,              "otherside_armor",      16.0,   Operation.ADD_VALUE);
+        mod(Attributes.ARMOR,              "otherside_armor",      18.0,   Operation.ADD_VALUE);
         mod(Attributes.ARMOR_TOUGHNESS,    "otherside_toughness",  64.0,   Operation.ADD_VALUE);
         mod(Attributes.JUMP_STRENGTH,      "otherside_jump",       0.2,   Operation.ADD_VALUE);
         mod(Attributes.WATER_MOVEMENT_EFFICIENCY, "otherside_dolphin", 0.8, Operation.ADD_VALUE);

@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 
+//　デバフ(長)
 public class OthersideDebuffEffect extends MobEffect {
 
     public OthersideDebuffEffect(MobEffectCategory category, int color) {
@@ -21,7 +22,7 @@ public class OthersideDebuffEffect extends MobEffect {
         * 体力低下
         **/
 
-        mod(Attributes.ATTACK_DAMAGE,     "otherside_attack", -16.0, Operation.ADD_VALUE);
+        mod(Attributes.ATTACK_DAMAGE,     "otherside_debuff_attack", -0.9, Operation.ADD_MULTIPLIED_TOTAL);
         mod(Attributes.BLOCK_BREAK_SPEED, "otherside_mining_fatigue", -0.9,  Operation.ADD_MULTIPLIED_TOTAL);
         mod(Attributes.MAX_HEALTH,        "otherside_health", -14.0, Operation.ADD_VALUE);
     }

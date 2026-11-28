@@ -23,10 +23,10 @@ public class ModEffects {
     public static final Holder<MobEffect> OTHERSIDE_BUFF = MOB_EFFECTS.register("otherside_buff",
             () -> new OthersideBuffEffect(MobEffectCategory.BENEFICIAL, 0x2E8B57));
 
-    public static final Holder<MobEffect> OTHERSIDE_DEBUFF = MOB_EFFECTS.register("otherside_debuff",
-            () -> new OthersideDebuffEffect(MobEffectCategory.HARMFUL, 0x4B0082));
-
     public static final Holder<MobEffect> OTHERSIDE_DAZE = MOB_EFFECTS.register("otherside_daze",
+            () -> new OthersideDazeEffect(MobEffectCategory.HARMFUL, 0x4B0082));
+
+    public static final Holder<MobEffect> OTHERSIDE_DEBUFF = MOB_EFFECTS.register("otherside_debuff",
             () -> new OthersideDebuffEffect(MobEffectCategory.HARMFUL, 0x4B0082));
 
     public static void register(IEventBus eventBus) {
