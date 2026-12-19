@@ -126,7 +126,7 @@ public class MusicDiscBuffs {
                     new MusicDiscEffect(
                         MusicEffectType.EFFECT,
                             0.50F,
-                            "minecraft:slow",
+                            "minecraft:slowness",
                             0,
                             100,
                             false,
