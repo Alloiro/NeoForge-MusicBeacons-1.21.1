@@ -30,7 +30,15 @@ repositories {
 }
 
 base {
-    archivesName = mod_id
+    // 例: musicbeacons-neoforge-1.21.1-0.1.0.jar
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
+}
+
+// 配布される jar の中にも LICENSE を入れる
+tasks.named('jar', Jar).configure {
+    from(rootProject.file('LICENSE')) {
+        rename { "LICENSE_${mod_id}" }
+    }
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.

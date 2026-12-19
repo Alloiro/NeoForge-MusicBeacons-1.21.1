@@ -20,7 +20,7 @@ public class ModBlocks {
             DeferredRegister.createBlocks(MusicBeacons.MOD_ID);
 
     //Used Setting Minecraft:Beacon
-    public static final DeferredBlock<Block> MUSIC_BEACON = registerBlock("musicbeacon",
+    public static final DeferredBlock<Block> MUSICBEACON = registerBlock("musicbeacon",
             () -> new MusicBeaconBlock(
                     BlockBehaviour.Properties.of()
                     .mapColor(MapColor.DIAMOND)

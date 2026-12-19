@@ -2,12 +2,11 @@ package net.alloiro.musicbeacons;
 
 import net.alloiro.musicbeacons.block.ModBlocks;
 import net.alloiro.musicbeacons.block.custom.entity.ModBlockEntity;
-import net.alloiro.musicbeacons.client.ClientModEvents;
+import net.alloiro.musicbeacons.component.ModDataComponentTypes;
+import net.alloiro.musicbeacons.effect.ModEffects;
 import net.alloiro.musicbeacons.item.ModCreativeModeTabs;
 import net.alloiro.musicbeacons.item.ModItems;
 import net.alloiro.musicbeacons.screen.ModMenuTypes;
-import net.alloiro.musicbeacons.screen.custom.MusicBeaconScreen;
-import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -45,6 +44,7 @@ public class MusicBeacons {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModEffects.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -57,10 +57,10 @@ public class MusicBeacons {
 
         // ModMenu
         ModMenuTypes.register(modEventBus);
-        modEventBus.addListener(ClientModEvents::onClientSetup);
 
-        // Register client-side events (such as color registration).
-        modEventBus.addListener(ClientModEvents::onRegisterBlockColors);
+
+        //
+        ModDataComponentTypes.register(modEventBus);
 
     }
 

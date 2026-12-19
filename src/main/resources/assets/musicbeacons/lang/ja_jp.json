@@ -1,0 +1,16 @@
+{
+  "item.musicbeacons.blank_music_disc": "未記録のレコード",
+  "item.musicbeacons.kachi": "徒歩-Kachi-",
+
+  "block.musicbeacons.musicbeacon": "Music Beacon",
+
+  "creativetab.musicbeacons.musicbeacon_discs": "Music Beacon Discs",
+  "creativetab.musicbeacons.musicbeacon_blocks": "Music Beacon Items",
+
+  "effect.musicbeacons.disc13_fog":"Friday",
+
+  "effect.musicbeacons.otherside_buff": "失われし異界の力",
+  "effect.musicbeacons.otherside_daze": "過負荷",
+  "effect.musicbeacons.otherside_debuff": "異界の呪い"
+
+}

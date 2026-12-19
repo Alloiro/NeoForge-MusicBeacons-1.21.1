@@ -25,11 +25,11 @@ public class ModCreativeModeTabs {
                     }).build());
 
     public static final Supplier<CreativeModeTab> MUSICBEACONS_BLOCKS_TAB = CREATIVE_MODE_TAB.register("musicbeacons_blocks_tab",
-            ()-> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.MUSIC_BEACON))
+            ()-> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.MUSICBEACON))
                     .withTabsBefore(ResourceLocation.fromNamespaceAndPath(MusicBeacons.MOD_ID, "musicbeacons_items_tab"))
                     .title(Component.translatable("creativetab.musicbeacons.musicbeacon_blocks"))
                     .displayItems((parameters, output) ->{
-                        output.accept(ModBlocks.MUSIC_BEACON);
+                        output.accept(ModBlocks.MUSICBEACON);
                     }).build());
 
     public static void register(IEventBus eventBus){
