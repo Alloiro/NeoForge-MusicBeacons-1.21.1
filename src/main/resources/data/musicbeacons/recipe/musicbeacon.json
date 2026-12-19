@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "J": {
+      "item": "minecraft:jukebox"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "JSN",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "musicbeacons:musicbeacon"
+  }
+}

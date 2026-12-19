@@ -1,5 +1,13 @@
 package net.alloiro.musicbeacons;
 
+import net.alloiro.musicbeacons.block.ModBlocks;
+import net.alloiro.musicbeacons.block.custom.entity.ModBlockEntity;
+import net.alloiro.musicbeacons.client.ClientModEvents;
+import net.alloiro.musicbeacons.item.ModCreativeModeTabs;
+import net.alloiro.musicbeacons.item.ModItems;
+import net.alloiro.musicbeacons.screen.ModMenuTypes;
+import net.alloiro.musicbeacons.screen.custom.MusicBeaconScreen;
+import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -33,12 +41,29 @@ public class MusicBeacons {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
+        ModCreativeModeTabs.register(modEventBus);
+
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
+
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        // Register BlockEntity
+        ModBlockEntity.register(modEventBus);
+
+        // ModMenu
+        ModMenuTypes.register(modEventBus);
+        modEventBus.addListener(ClientModEvents::onClientSetup);
+
+        // Register client-side events (such as color registration).
+        modEventBus.addListener(ClientModEvents::onRegisterBlockColors);
+
     }
+
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
@@ -54,4 +79,6 @@ public class MusicBeacons {
     public void onServerStarting(ServerStartingEvent event) {
 
     }
+
+
 }

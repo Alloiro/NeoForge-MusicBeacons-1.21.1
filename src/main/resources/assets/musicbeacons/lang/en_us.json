@@ -1,13 +1,9 @@
 {
-  "itemGroup.examplemod": "Example Mod Tab",
-  "block.examplemod.example_block": "Example Block",
-  "item.examplemod.example_item": "Example Item",
+  "item.musicbeacons.blank_music_disc": "Blank Music Disc",
+  "item.musicbeacons.kachi": "Kachi",
 
-  "examplemod.configuration.title": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml.title": "Example Mod Configs",
-  "examplemod.configuration.items": "Item List",
-  "examplemod.configuration.logDirtBlock": "Log Dirt Block",
-  "examplemod.configuration.magicNumberIntroduction": "Magic Number Text",
-  "examplemod.configuration.magicNumber": "Magic Number"
+  "block.musicbeacons.musicbeacon": "Music Beacon",
+
+  "creativetab.musicbeacons.musicbeacon_discs": "Music Beacon Discs",
+  "creativetab.musicbeacons.musicbeacon_blocks": "Music Beacon Items"
 }
