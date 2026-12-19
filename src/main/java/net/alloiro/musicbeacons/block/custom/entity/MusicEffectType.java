@@ -15,6 +15,8 @@ public enum MusicEffectType {
     PARTICLE,
 
     RECIPE_UNLOCK,
-    RECIPE_LOCK
+    RECIPE_LOCK,
+
+    RADAR,
 
 }
