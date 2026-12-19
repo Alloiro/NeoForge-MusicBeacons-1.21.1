@@ -19,7 +19,14 @@ public class MusicBeaconNetwork {
         PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToClient(MusicSoundPayload.TYPE, MusicSoundPayload.STREAM_CODEC, MusicBeaconNetwork::handleMusicSound);
-        registrar.playToClient(RadarMarkersPayload.TYPE, RadarMarkersPayload.STREAM_CODEC, RadarClientState::handle);
+        registrar.playToClient(RadarMarkersPayload.TYPE, RadarMarkersPayload.STREAM_CODEC, MusicBeaconNetwork::handleRadarMarkers);
+    }
+
+    // RadarClientState はクライアント専用なので、専用サーバーでは読み込ませない
+    private static void handleRadarMarkers(RadarMarkersPayload payload, IPayloadContext context) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            RadarClientState.handle(payload, context);
+        }
     }
     private static void handleMusicSound(MusicSoundPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {

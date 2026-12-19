@@ -2,7 +2,6 @@ package net.alloiro.musicbeacons;
 
 import net.alloiro.musicbeacons.block.ModBlocks;
 import net.alloiro.musicbeacons.block.custom.entity.ModBlockEntity;
-import net.alloiro.musicbeacons.client.ClientDiscColorEvents;
 import net.alloiro.musicbeacons.component.ModDataComponentTypes;
 import net.alloiro.musicbeacons.effect.ModEffects;
 import net.alloiro.musicbeacons.item.ModCreativeModeTabs;
@@ -59,8 +58,6 @@ public class MusicBeacons {
         // ModMenu
         ModMenuTypes.register(modEventBus);
 
-        // Register client-side events (such as color registration).
-        modEventBus.addListener(ClientDiscColorEvents::onRegisterBlockColors);
 
         //
         ModDataComponentTypes.register(modEventBus);

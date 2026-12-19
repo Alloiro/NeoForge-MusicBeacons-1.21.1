@@ -39,7 +39,6 @@ import net.minecraft.world.item.JukeboxPlayable;
 import java.util.List;
 
 import static net.alloiro.musicbeacons.block.custom.entity.MusicDiscEffectApplier.*;
-import static net.alloiro.musicbeacons.client.ClientDiscColorEvents.discColors;
 
 
 public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
