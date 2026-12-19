@@ -131,7 +131,7 @@ public class MusicDiscBuffs {
                             100,
                             false,
                             false,
-                            false
+                            true
                 )
         )));
 
