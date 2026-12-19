@@ -53,7 +53,7 @@ public class MusicDiscBuffs {
                         200,
                         false,
                         false,
-                        false
+                        true
                 )
         )));
 
@@ -116,7 +116,7 @@ public class MusicDiscBuffs {
                             200,
                             false,
                             false,
-                            false
+                            true
                 )
 
         )));
