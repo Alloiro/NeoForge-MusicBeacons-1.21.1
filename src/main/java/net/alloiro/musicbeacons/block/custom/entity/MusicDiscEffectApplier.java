@@ -1,5 +1,6 @@
 package net.alloiro.musicbeacons.block.custom.entity;
 
+import net.alloiro.musicbeacons.radar.RadarPulse;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,13 +39,16 @@ public final class MusicDiscEffectApplier {
                 for (ServerPlayer player : players) {
                     if (player.isSpectator()) continue;
                     player.addEffect(new MobEffectInstance(
-                            h, effect.duration(), effect.amplifier(),
-                            effect.ambient(), effect.visible(), effect.showIcon()
+                            h,
+                            effect.duration(),
+                            effect.amplifier(),
+                            effect.ambient(),
+                            effect.visible(),
+                            effect.showIcon()
                     ));
                 }
             } else if (effect.type() == MusicEffectType.SPAWN_ENTITY) {
                 EntityType<?> targetType = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(effect.value()));
-                if (targetType == null) continue;
 
                 long count = chunkEntities.stream().filter(e -> e.getType() == targetType).count();
                 if (count >= effect.amplifier()) continue;
@@ -71,14 +75,17 @@ public final class MusicDiscEffectApplier {
 
                 level.addFreshEntity(entity);
             } else if (effect.type() == MusicEffectType.REMOVE_ENTITY) {
+                ResourceLocation id = ResourceLocation.parse(effect.value());
+                if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) continue;
                 EntityType<?> targetType = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(effect.value()));
-                if (targetType == null) continue;
 
                 for (Entity entity : chunkEntities) {
                     if (entity.getType() == targetType) {
                         entity.discard();
                     }
                 }
+            } else if (effect.type() == MusicEffectType.RADAR) {
+                RadarPulse.tryPulse(level, pos, effect.value());
             }
         }
     }
@@ -102,7 +109,12 @@ public final class MusicDiscEffectApplier {
                 if (h == null) continue;
 
                 player.addEffect(new MobEffectInstance(
-                        h, e.duration(), e.amplifier(), e.ambient(), e.visible(), e.showIcon()));
+                        h,
+                        e.duration(),
+                        e.amplifier(),
+                        e.ambient(),
+                        e.visible(),
+                        e.showIcon()));
             }
         }
     }

@@ -3,6 +3,7 @@ package net.alloiro.musicbeacons.screen.custom;
 import net.alloiro.musicbeacons.block.ModBlocks;
 import net.alloiro.musicbeacons.block.custom.entity.MusicBeaconEntity;
 import net.alloiro.musicbeacons.screen.ModMenuTypes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,6 +17,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
+import java.util.Objects;
+
 public class MusicBeaconMenu extends AbstractContainerMenu {
     public final MusicBeaconEntity blockEntity;
     private final Level level;
@@ -26,6 +29,7 @@ public class MusicBeaconMenu extends AbstractContainerMenu {
     }
 
     public MusicBeaconMenu(int containerId, Inventory inv, BlockEntity blockEntity) {
+
         super(ModMenuTypes.MUSICBEACON_MENU.get(), containerId);
         this.blockEntity = ((MusicBeaconEntity) blockEntity);
         this.level = inv.player.level();
@@ -36,7 +40,7 @@ public class MusicBeaconMenu extends AbstractContainerMenu {
             this.itemHandler = null;
         }
 
-        this.addSlot(new SlotItemHandler(this.blockEntity.inventory, 0, 80, 35) {
+        this.addSlot(new SlotItemHandler(Objects.requireNonNull(this.blockEntity).inventory, 0, 80, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.has(DataComponents.JUKEBOX_PLAYABLE)
@@ -46,7 +50,6 @@ public class MusicBeaconMenu extends AbstractContainerMenu {
 
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
-
 
     }
 
@@ -111,5 +114,13 @@ public class MusicBeaconMenu extends AbstractContainerMenu {
         for (int i = 0; i < 9; ++i) {
             this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
         }
+    }
+
+    private static BlockEntity resolveBlockEntity(Inventory inv, FriendlyByteBuf extraData) {
+        if (extraData == null || inv == null || inv.player == null) {
+            return null;
+        }
+        BlockPos pos = extraData.readBlockPos();
+        return inv.player.level().getBlockEntity(pos);
     }
 }

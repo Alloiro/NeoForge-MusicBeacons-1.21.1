@@ -10,6 +10,7 @@
   "effect.musicbeacons.disc13_fog":"Friday",
 
   "effect.musicbeacons.otherside_buff": "Lost Power of the Otherside",
-  "effect.musicbeacons.otherside_debuff": "Power Overheat"
+  "effect.musicbeacons.otherside_daze": "Power Overheat",
+  "effect.musicbeacons.otherside_debuff": "great responsibility"
 
 }

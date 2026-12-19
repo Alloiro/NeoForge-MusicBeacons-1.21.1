@@ -66,6 +66,10 @@ public class MusicBeaconBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (player.isSpectator()) {
+            return ItemInteractionResult.CONSUME;
+        }
+
         if (!(level.getBlockEntity(pos) instanceof MusicBeaconEntity musicBeaconEntity)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

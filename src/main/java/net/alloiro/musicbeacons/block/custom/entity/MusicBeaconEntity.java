@@ -1,6 +1,8 @@
 package net.alloiro.musicbeacons.block.custom.entity;
 
 import net.alloiro.musicbeacons.network.MusicSoundPayload;
+import net.alloiro.musicbeacons.radar.RadarCache;
+import net.alloiro.musicbeacons.radar.RadarKind;
 import net.alloiro.musicbeacons.screen.custom.MusicBeaconMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -36,6 +38,7 @@ import net.minecraft.world.item.JukeboxPlayable;
 
 import java.util.List;
 
+import static net.alloiro.musicbeacons.block.custom.entity.MusicDiscEffectApplier.*;
 import static net.alloiro.musicbeacons.client.ClientDiscColorEvents.discColors;
 
 
@@ -86,12 +89,23 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("inventory", inventory.serializeNBT(registries));
+        if (radarKind != null) {
+            tag.putString("radarKind", radarKind.name());
+        }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
+        radarKind = null;
+        if (tag.contains("radarKind")) {
+            try {
+                radarKind = RadarKind.valueOf(tag.getString("radarKind"));
+            } catch (IllegalArgumentException ignored) {
+                // 古い名前などは、無視する
+            }
+        }
     }
 
     @Override
@@ -229,7 +243,7 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
         List<Entity> chunkEntities = serverLevel.getEntitiesOfClass(Entity.class, chunkBounds);
 
         // 常時効果・エンティティ処理の実行
-        MusicDiscEffectApplier.applyEffects(serverLevel, pos, players, data, chunkEntities, serverLevel.random);
+        applyEffects(serverLevel, pos, players, data, chunkEntities, serverLevel.random);
 
        // 耐久値の減算処理 (バニラの DAMAGE / MAX_DAMAGE を使う)
         if (stack.isDamageableItem()) {   // MAX_DAMAGE と DAMAGE を持つディスクだけ消耗する
@@ -255,6 +269,8 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
 
         ServerLevel serverLevel = (ServerLevel) level;
         MusicDiscData data = MusicDiscBuffs.getData(disc);
+
+        setRadarKind(null);
 
         if (data == null) {
             return;
@@ -302,6 +318,21 @@ public class MusicBeaconEntity extends BlockEntity implements MenuProvider {
                 pos,
                 0
         );
+    }
+
+    @Nullable
+    private RadarKind radarKind;   // 再生中に決めた、光らせる種類。再生していないときは null
+
+    public final RadarCache radarCache = new RadarCache();
+
+    @Nullable
+    public RadarKind getRadarKind() {
+        return radarKind;
+    }
+
+    public void setRadarKind(@Nullable RadarKind kind) {
+        this.radarKind = kind;
+        setChanged();
     }
 
 }

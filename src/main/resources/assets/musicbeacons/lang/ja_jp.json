@@ -10,6 +10,7 @@
   "effect.musicbeacons.disc13_fog":"Friday",
 
   "effect.musicbeacons.otherside_buff": "失われし異界の力",
-  "effect.musicbeacons.otherside_debuff": "異界の過負荷"
+  "effect.musicbeacons.otherside_daze": "過負荷",
+  "effect.musicbeacons.otherside_debuff": "異界の呪い"
 
 }

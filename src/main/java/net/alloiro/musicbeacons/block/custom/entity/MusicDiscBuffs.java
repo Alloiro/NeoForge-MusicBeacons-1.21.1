@@ -15,8 +15,9 @@ public class MusicDiscBuffs {
 
     static {
 
-        DISCS.put(Items.MUSIC_DISC_13, new MusicDiscData(List.of(
-                new MusicDiscEffect(
+        DISCS.put(Items.MUSIC_DISC_13, new MusicDiscData(
+                List.of(
+                    new MusicDiscEffect(
                         MusicEffectType.EFFECT,
                         1.00F,
                         "musicbeacons:disc13_fog",
@@ -28,8 +29,9 @@ public class MusicDiscBuffs {
                 )
         )));
 
-        DISCS.put(Items.MUSIC_DISC_CAT, new MusicDiscData(List.of(
-                new MusicDiscEffect(
+        DISCS.put(Items.MUSIC_DISC_CAT, new MusicDiscData(
+                List.of(
+                    new MusicDiscEffect(
                         MusicEffectType.REMOVE_ENTITY,
                         0.90F,
                         "minecraft:creeper",
@@ -41,8 +43,9 @@ public class MusicDiscBuffs {
                 )
         )));
 
-        DISCS.put(Items.MUSIC_DISC_BLOCKS, new MusicDiscData(List.of(
-                new MusicDiscEffect(
+        DISCS.put(Items.MUSIC_DISC_BLOCKS, new MusicDiscData(
+                List.of(
+                    new MusicDiscEffect(
                         MusicEffectType.EFFECT,
                         1.00F,
                         "minecraft:resistance",
@@ -54,50 +57,32 @@ public class MusicDiscBuffs {
                 )
         )));
 
-        DISCS.put(Items.MUSIC_DISC_CHIRP, new MusicDiscData(List.of(
-
-        )));
-
-        DISCS.put(Items.MUSIC_DISC_CREATOR, new MusicDiscData(List.of(
-                new MusicDiscEffect(
-                        MusicEffectType.RECIPE_UNLOCK,
+        DISCS.put(Items.MUSIC_DISC_CHIRP, new MusicDiscData(
+                List.of(
+                    new MusicDiscEffect(
+                        MusicEffectType.RADAR,
                         1.00F,
-                        "*",
+                        "musicbeacons:chirp",
                         0,
                         0,
                         false,
                         false,
                         false
-                )
+                    )),
+                List.of(),
+                        0,100
+                ));
 
+        DISCS.put(Items.MUSIC_DISC_CREATOR, new MusicDiscData(
+                List.of(
         )));
 
-        DISCS.put(Items.MUSIC_DISC_CREATOR_MUSIC_BOX, new MusicDiscData(List.of(
-                new MusicDiscEffect(
-                        MusicEffectType.RECIPE_LOCK,
-                        1.00F,
-                        "*",
-                        0,
-                        0,
-                        false,
-                        false,
-                        false
-                )
-
+        DISCS.put(Items.MUSIC_DISC_CREATOR_MUSIC_BOX, new MusicDiscData(
+                List.of(
         )));
 
-        DISCS.put(Items.MUSIC_DISC_FAR, new MusicDiscData(List.of(
-                new MusicDiscEffect(
-                        MusicEffectType.RECIPE_LOCK,
-                        1.00F,
-                        "*",
-                        0,
-                        0,
-                        false,
-                        false,
-                        false
-                )
-
+        DISCS.put(Items.MUSIC_DISC_FAR, new MusicDiscData
+                (List.of(
         )));
 
         DISCS.put(Items.MUSIC_DISC_MALL, new MusicDiscData(List.of(
@@ -121,42 +106,64 @@ public class MusicDiscBuffs {
 
         )));
 
-        DISCS.put(Items.MUSIC_DISC_11, new MusicDiscData(List.of(
-                new MusicDiscEffect(
+        DISCS.put(Items.MUSIC_DISC_11, new MusicDiscData(
+                List.of(
+                    new MusicDiscEffect(
                         MusicEffectType.EFFECT,
-                        1.00F,
-                        "minecraft:weakness",
-                        0,
-                        200,
-                        false,
-                        false,
-                        false
+                            1.00F,
+                            "minecraft:weakness",
+                            0,
+                            200,
+                            false,
+                            false,
+                            false
                 )
 
         )));
 
-        DISCS.put(Items.MUSIC_DISC_WAIT, new MusicDiscData(List.of(
-                new MusicDiscEffect(
+        DISCS.put(Items.MUSIC_DISC_WAIT, new MusicDiscData(
+                List.of(
+                    new MusicDiscEffect(
                         MusicEffectType.EFFECT,
-                        0.50F,
-                        "minecraft:slow",
-                        0,
-                        100,
-                        false,
-                        false,
-                        false
+                            0.50F,
+                            "minecraft:slow",
+                            0,
+                            100,
+                            false,
+                            false,
+                            false
                 )
         )));
 
         DISCS.put(Items.MUSIC_DISC_OTHERSIDE, new MusicDiscData(
                 List.of(
-                        new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
-                                "musicbeacons:otherside_buff", 0, 35, true, false, true)),
+                    new MusicDiscEffect(
+                        MusicEffectType.EFFECT,
+                            1.00F,
+                             "musicbeacons:otherside_buff",
+                            0,
+                            35,
+                            true,
+                            false,
+                            true)),
                 List.of(
-                        new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
-                                "musicbeacons:otherside_daze", 0, 100, false, false, false),
-                        new MusicDiscEffect(MusicEffectType.EFFECT, 1.00F,
-                                "musicbeacons:otherside_debuff", 0, 19200, false, false, true)),
+                    new MusicDiscEffect(
+                        MusicEffectType.EFFECT,
+                            1.00F,
+                            "musicbeacons:otherside_daze",
+                            0,
+                            100,
+                            false,
+                            false,
+                            false),
+                    new MusicDiscEffect(
+                        MusicEffectType.EFFECT,
+                            1.00F,
+                            "musicbeacons:otherside_debuff",
+                            0, 19200,
+                            false,
+                            false,
+                            true)),
                 19200,195
         ));
 
