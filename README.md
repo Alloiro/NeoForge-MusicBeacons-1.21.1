@@ -42,6 +42,9 @@
 - NeoForge 21.1.268 以上
 - サーバーとクライアントの両方に導入が必要です
 
+### AI の利用について
+本 Mod の開発（コードの修正・不具合の調査・README などのドキュメント作成）の一部に、AI（Claude）の支援を利用しています。内容は作者が確認したうえで公開しています。
+
 ### ライセンス
 - **ソースコード**：[MIT License](LICENSE)
 - **テクスチャ**：Minecraft のテクスチャを加工したものです。© Mojang AB / Microsoft に帰属し、MIT License の対象外です。
@@ -86,6 +89,9 @@ Effects for the remaining discs are planned.
 - Minecraft 1.21.1
 - NeoForge 21.1.268 or later
 - Required on both server and client
+
+### Use of AI
+Parts of this mod's development (code fixes, debugging, and documentation such as this README) were assisted by AI (Claude). All content has been reviewed by the author before release.
 
 ### License
 - **Source code**: [MIT License](LICENSE)
